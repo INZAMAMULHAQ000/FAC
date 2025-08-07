@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAC Modern - Construction Services & Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#4F46E5',secondary:'#10B981'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+    <style>
+        :where([class^="ri-"])::before { content: "\f3c2"; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .custom-shape-divider {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #4F46E5;
+        }
+        
+        .hamburger {
+            width: 24px;
+            height: 18px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .hamburger span {
+            display: block;
+            position: absolute;
+            height: 2px;
+            width: 100%;
+            background: #1f2937;
+            border-radius: 9px;
+            opacity: 1;
+            left: 0;
+            transform: rotate(0deg);
+            transition: .25s ease-in-out;
+        }
+        
+        .hamburger span:nth-child(1) {
+            top: 0px;
+        }
+        
+        .hamburger span:nth-child(2) {
+            top: 8px;
+        }
+        
+        .hamburger span:nth-child(3) {
+            top: 16px;
+        }
+        
+        .hamburger.open span:nth-child(1) {
+            top: 8px;
+            transform: rotate(135deg);
+        }
+        
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+            left: -60px;
+        }
+        
+        .hamburger.open span:nth-child(3) {
+            top: 8px;
+            transform: rotate(-135deg);
+        }
+        
+        .mobile-menu {
+            transform: translateY(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .mobile-menu.open {
+            transform: translateY(0);
+        }
+        
+        .portfolio-filter-btn.active {
+            background-color: #4F46E5;
+            color: white;
+        }
+        
+        .testimonial-slider {
+            transition: transform 0.5s ease;
+        }
+        
+        .custom-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #d1d5db;
+            border-radius: 4px;
+            outline: none;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .custom-checkbox:checked {
+            background-color: #4F46E5;
+            border-color: #4F46E5;
+        }
+        
+        .custom-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-['Pacifico'] text-primary">FAC Modern</a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-gray-800 hover:text-primary transition-colors">Home</a>
+                <a href="#about" class="text-gray-800 hover:text-primary transition-colors">About</a>
+                <a href="#services" class="text-gray-800 hover:text-primary transition-colors">Services</a>
+                <a href="#portfolio" class="text-gray-800 hover:text-primary transition-colors">Portfolio</a>
+                <a href="#testimonials" class="text-gray-800 hover:text-primary transition-colors">Testimonials</a>
+                <a href="#contact" class="text-gray-800 hover:text-primary transition-colors">Contact</a>
+                <button class="bg-primary text-white px-6 py-2 !rounded-button hover:bg-opacity-90 transition-all whitespace-nowrap">Get Quote</button>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <div class="hamburger md:hidden" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu absolute top-full left-0 w-full bg-white shadow-md md:hidden" id="mobile-menu">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="#home" class="text-gray-800 hover:text-primary transition-colors py-2">Home</a>
+                <a href="#about" class="text-gray-800 hover:text-primary transition-colors py-2">About</a>
+                <a href="#services" class="text-gray-800 hover:text-primary transition-colors py-2">Services</a>
+                <a href="#portfolio" class="text-gray-800 hover:text-primary transition-colors py-2">Portfolio</a>
+                <a href="#testimonials" class="text-gray-800 hover:text-primary transition-colors py-2">Testimonials</a>
+                <a href="#contact" class="text-gray-800 hover:text-primary transition-colors py-2">Contact</a>
+                <button class="bg-primary text-white px-6 py-2 !rounded-button hover:bg-opacity-90 transition-all whitespace-nowrap w-full">Get Quote</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="parallax min-h-screen flex items-center relative pt-16" style="background-image: url('assets/img/landing page BG.jpg');">
+        <div class="absolute inset-0 bg-gradient-to-r from-gray-900/80 to-gray-900/40"></div>
+        <div class="container mx-auto px-4 z-10">
+            <div class="max-w-2xl" data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">Expert Construction Solutions for Your Vision</h1>
+                <p class="text-xl text-gray-200 mb-8">We deliver exceptional construction services that bring your projects to life with quality, precision, and reliability.</p>
+                <div class="flex flex-wrap gap-4">
+                    <button class="bg-primary text-white px-8 py-3 !rounded-button hover:bg-opacity-90 transition-all whitespace-nowrap text-lg">Get Quote</button>
+                    <button class="bg-white text-gray-900 px-8 py-3 !rounded-button hover:bg-opacity-90 transition-all whitespace-nowrap text-lg">Our Projects</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="parallax py-20 relative" style="background-image: url('https://readdy.ai/api/search-image?query=modern%20tech%20workspace%20with%20people%20collaborating%2C%20clean%20minimalist%20design%2C%20soft%20lighting%2C%20tech%20professionals%20working%20together%20on%20digital%20projects%2C%20subtle%20technology%20elements%20in%20background%2C%20professional%20atmosphere&width=1920&height=1080&seq=2&orientation=landscape');">
+        <div class="absolute inset-0 bg-white/90"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">About FAC Modern</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2" data-aos="slide-right" data-aos-duration="1000">
+                    <img src="https://readdy.ai/api/search-image?query=diverse%20team%20of%20IT%20professionals%20in%20modern%20office%20environment%2C%20collaborative%20meeting%20with%20digital%20displays%2C%20team%20discussing%20technology%20solutions%2C%20professional%20business%20attire%2C%20engaged%20in%20strategic%20planning&width=600&height=500&seq=3&orientation=landscape" alt="Our Team" class="rounded-lg shadow-xl w-full h-auto object-cover">
+                </div>
+                <div class="md:w-1/2" data-aos="slide-left" data-aos-duration="1000">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Our Mission & Vision</h3>
+                    <p class="text-gray-700 mb-6">Founded in 2010, FAC Modern has been at the forefront of construction excellence, helping clients bring their architectural visions to life. We combine engineering expertise with innovative construction techniques to deliver projects that exceed expectations.</p>
+                    <p class="text-gray-700 mb-8">Our team of skilled professionals is passionate about construction and committed to quality. We believe in building long-term relationships with our clients, understanding their unique requirements, and providing tailored construction solutions that meet their specific needs.</p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-full mr-4">
+                                <i class="ri-award-line text-primary ri-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Quality</h4>
+                                <p class="text-gray-600 text-sm">We deliver superior construction quality in every project</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-full mr-4">
+                                <i class="ri-team-line text-primary ri-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Safety</h4>
+                                <p class="text-gray-600 text-sm">Safety is our top priority on every construction site</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-full mr-4">
+                                <i class="ri-lightbulb-line text-primary ri-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Innovation</h4>
+                                <p class="text-gray-600 text-sm">We use modern construction techniques and materials</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-full mr-4">
+                                <i class="ri-customer-service-2-line text-primary ri-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Client Focus</h4>
+                                <p class="text-gray-600 text-sm">We prioritize client satisfaction and project success</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="parallax py-20 relative" style="background-image: url('https://readdy.ai/api/search-image?query=abstract%20digital%20technology%20background%20with%20blue%20and%20purple%20gradient%2C%20circuit%20patterns%2C%20digital%20connections%2C%20tech-inspired%20design%20elements%2C%20futuristic%20technology%20concept%20with%20subtle%20lighting%20effects&width=1920&height=1080&seq=4&orientation=landscape');">
+        <div class="absolute inset-0 bg-gray-900/85"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Our Construction Services</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+                <p class="text-gray-300 mt-6 max-w-2xl mx-auto">We offer a comprehensive range of construction services designed to bring your vision to life with quality and precision.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 transition-all duration-300 hover:shadow-xl hover:translate-y-[-5px]" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-full mb-6">
+                        <i class="ri-building-line text-primary ri-2x"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Commercial Construction</h3>
+                    <p class="text-gray-600 mb-6">We design, plan, and execute large-scale commercial projects including office buildings, retail centers, hotels, and industrial complexes with expert engineering and structural integrity.</p>
+                    <a href="#" class="text-primary font-medium flex items-center hover:underline">
+                        Learn More
+                        <i class="ri-arrow-right-line ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 transition-all duration-300 hover:shadow-xl hover:translate-y-[-5px]" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-full mb-6">
+                        <i class="ri-home-line text-primary ri-2x"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Residential Construction</h3>
+                    <p class="text-gray-600 mb-6">From custom homes to residential complexes, we deliver quality residential construction with attention to detail, modern design, and energy-efficient solutions.</p>
+                    <a href="#" class="text-primary font-medium flex items-center hover:underline">
+                        Learn More
+                        <i class="ri-arrow-right-line ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 transition-all duration-300 hover:shadow-xl hover:translate-y-[-5px]" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-full mb-6">
+                        <i class="ri-hammer-line text-primary ri-2x"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Renovation & Remodeling</h3>
+                    <p class="text-gray-600 mb-6">Transform existing spaces with our comprehensive renovation services, ensuring compliance with regulations while maintaining sustainability and cost efficiency.</p>
+                    <a href="#" class="text-primary font-medium flex items-center hover:underline">
+                        Learn More
+                        <i class="ri-arrow-right-line ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service Card 4 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 transition-all duration-300 hover:shadow-xl hover:translate-y-[-5px]" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-full mb-6">
+                        <i class="ri-tools-line text-primary ri-2x"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Infrastructure Development</h3>
+                    <p class="text-gray-600 mb-6">Specialized in roads, bridges, utilities, and civil engineering projects with focus on time and cost management while ensuring structural integrity.</p>
+                    <a href="#" class="text-primary font-medium flex items-center hover:underline">
+                        Learn More
+                        <i class="ri-arrow-right-line ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 transition-all duration-300 hover:shadow-xl hover:translate-y-[-5px]" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-full mb-6">
+                        <i class="ri-leaf-line text-primary ri-2x"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Green Construction</h3>
+                    <p class="text-gray-600 mb-6">Sustainable construction solutions with energy-efficient designs, eco-friendly materials, and LEED certification to minimize environmental impact.</p>
+                    <a href="#" class="text-primary font-medium flex items-center hover:underline">
+                        Learn More
+                        <i class="ri-arrow-right-line ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 transition-all duration-300 hover:shadow-xl hover:translate-y-[-5px]" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-16 h-16 flex items-center justify-center bg-primary/10 rounded-full mb-6">
+                        <i class="ri-customer-service-2-line text-primary ri-2x"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Construction Consulting</h3>
+                    <p class="text-gray-600 mb-6">Expert advice on project planning, design optimization, regulatory compliance, and construction management to ensure successful project delivery.</p>
+                    <a href="#" class="text-primary font-medium flex items-center hover:underline">
+                        Learn More
+                        <i class="ri-arrow-right-line ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="parallax py-20 relative" style="background-image: url('https://readdy.ai/api/search-image?query=subtle%20technology%20background%20with%20light%20grid%20patterns%2C%20soft%20blue%20and%20white%20color%20scheme%2C%20minimalist%20design%20with%20tech-inspired%20elements%2C%20clean%20and%20modern%20aesthetic%2C%20professional%20atmosphere&width=1920&height=1080&seq=5&orientation=landscape');">
+        <div class="absolute inset-0 bg-white/90"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Projects</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+                <p class="text-gray-700 mt-6 max-w-2xl mx-auto">Explore our recent construction projects and see how we've helped clients across various sectors achieve their building goals.</p>
+            </div>
+
+            <!-- Portfolio Filter -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12" data-aos="fade-up">
+                <button class="portfolio-filter-btn active px-6 py-2 !rounded-button border border-gray-300 text-gray-700 hover:border-primary transition-all whitespace-nowrap" data-filter="all">All</button>
+                <button class="portfolio-filter-btn px-6 py-2 !rounded-button border border-gray-300 text-gray-700 hover:border-primary transition-all whitespace-nowrap" data-filter="commercial">Commercial</button>
+                <button class="portfolio-filter-btn px-6 py-2 !rounded-button border border-gray-300 text-gray-700 hover:border-primary transition-all whitespace-nowrap" data-filter="residential">Residential</button>
+                <button class="portfolio-filter-btn px-6 py-2 !rounded-button border border-gray-300 text-gray-700 hover:border-primary transition-all whitespace-nowrap" data-filter="infrastructure">Infrastructure</button>
+            </div>
+            
+            <!-- Portfolio Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Portfolio Item 1 -->
+                <div class="portfolio-item commercial" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="relative group">
+                            <img src="assets/img/office.jpg" alt="Office Complex" class="w-full h-64 object-cover">
+                            <div class="absolute inset-0 bg-primary/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <a href="#" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center mx-2">
+                                    <i class="ri-eye-line ri-lg"></i>
+                                </a>
+                                <a href="#" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center mx-2">
+                                    <i class="ri-link ri-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-sm text-primary font-medium">Commercial Construction</span>
+                            <h3 class="text-xl font-bold text-gray-900 mt-2">Corporate Office Complex</h3>
+                            <p class="text-gray-600 mt-2">A 15-story commercial office building with modern design, energy-efficient systems, and LEED certification.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 2 -->
+                <div class="portfolio-item residential" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="relative group">
+                            <img src="assets/img/family.jpg" alt="Luxury Home" class="w-full h-64 object-cover">
+                            <div class="absolute inset-0 bg-primary/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <a href="#" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center mx-2">
+                                    <i class="ri-eye-line ri-lg"></i>
+                                </a>
+                                <a href="#" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center mx-2">
+                                    <i class="ri-link ri-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-sm text-primary font-medium">Residential</span>
+                            <h3 class="text-xl font-bold text-gray-900 mt-2">Luxury Family Home</h3>
+                            <p class="text-gray-600 mt-2">A custom-built luxury residence featuring sustainable materials, smart home technology, and modern architectural design.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 3 -->
+                <div class="portfolio-item infrastructure" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="relative group">
+                            <img src="assets/img/bridge.jpg" alt="Bridge Construction" class="w-full h-64 object-cover">
+                            <div class="absolute inset-0 bg-primary/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <a href="#" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center mx-2">
+                                    <i class="ri-eye-line ri-lg"></i>
+                                </a>
+                                <a href="#" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center mx-2">
+                                    <i class="ri-link ri-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-sm text-primary font-medium">Infrastructure</span>
+                            <h3 class="text-xl font-bold text-gray-900 mt-2">City Bridge Project</h3>
+                            <p class="text-gray-600 mt-2">A major infrastructure project connecting two city districts with advanced engineering and environmental considerations.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 4 -->
+                <div class="portfolio-item commercial" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="relative group">
+                            <img src="assets/img/shopping complex.jpg" alt="Shopping Center" class="w-full h-64 object-cover">
+                            <div class="absolute inset-0 bg-primary/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <a href="#" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center mx-2">
+                                    <i class="ri-eye-line ri-lg"></i>
+                                </a>
+                                <a href="#" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center mx-2">
+                                    <i class="ri-link ri-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-sm text-primary font-medium">Commercial Construction</span>
+                            <h3 class="text-xl font-bold text-gray-900 mt-2">Retail Shopping Center</h3>
+                            <p class="text-gray-600 mt-2">A modern retail complex featuring sustainable design, advanced HVAC systems, and customer-friendly layouts.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 5 -->
+                <div class="portfolio-item residential" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="relative group">
+                            <img src="assets/img/apartment.jpg" alt="Apartment Complex" class="w-full h-64 object-cover">
+                            <div class="absolute inset-0 bg-primary/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <a href="#" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center mx-2">
+                                    <i class="ri-eye-line ri-lg"></i>
+                                </a>
+                                <a href="#" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center mx-2">
+                                    <i class="ri-link ri-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-sm text-primary font-medium">Residential</span>
+                            <h3 class="text-xl font-bold text-gray-900 mt-2">Apartment Complex</h3>
+                            <p class="text-gray-600 mt-2">A 120-unit residential complex with energy-efficient design, community amenities, and modern living spaces.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 6 -->
+                <div class="portfolio-item infrastructure" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="relative group">
+                            <img src="assets/img/highway expansion.jpg" alt="Highway Project" class="w-full h-64 object-cover">
+                            <div class="absolute inset-0 bg-primary/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <a href="#" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center mx-2">
+                                    <i class="ri-eye-line ri-lg"></i>
+                                </a>
+                                <a href="#" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center mx-2">
+                                    <i class="ri-link ri-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-sm text-primary font-medium">Infrastructure</span>
+                            <h3 class="text-xl font-bold text-gray-900 mt-2">Highway Expansion</h3>
+                            <p class="text-gray-600 mt-2">A 25-mile highway expansion project improving traffic flow and incorporating sustainable construction practices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-primary text-white px-8 py-3 !rounded-button hover:bg-opacity-90 transition-all whitespace-nowrap" data-aos="fade-up">View All Projects</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="parallax py-20 relative" style="background-image: url('https://readdy.ai/api/search-image?query=abstract%20blue%20gradient%20background%20with%20subtle%20technology%20patterns%2C%20professional%20business%20atmosphere%2C%20clean%20modern%20design%20with%20soft%20lighting%2C%20minimalist%20tech-inspired%20elements&width=1920&height=1080&seq=12&orientation=landscape');">
+        <div class="absolute inset-0 bg-gray-900/85"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">What Our Clients Say</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+                <p class="text-gray-300 mt-6 max-w-2xl mx-auto">Don't just take our word for it. Here's what our clients have to say about working with FAC Modern.</p>
+            </div>
+            
+            <div class="relative">
+                <div class="overflow-hidden" data-aos="fade">
+                    <div class="testimonial-slider flex transition-transform duration-500" id="testimonial-slider">
+                        <!-- Testimonial 1 -->
+                        <div class="min-w-full px-4">
+                            <div class="bg-white rounded-lg shadow-lg p-8 md:p-10">
+                                <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+                                    <img src="https://readdy.ai/api/search-image?query=professional%20business%20portrait%20of%20middle-aged%20caucasian%20man%20in%20business%20suit%2C%20neutral%20background%2C%20confident%20expression%2C%20corporate%20headshot%20style%2C%20professional%20lighting&width=150&height=150&seq=13&orientation=squarish" alt="Client" class="w-24 h-24 rounded-full object-cover">
+                                    <div>
+                                        <div class="flex text-yellow-400 mb-4">
+                                            <i class="ri-star-fill"></i>
+                                            <i class="ri-star-fill"></i>
+                                            <i class="ri-star-fill"></i>
+                                            <i class="ri-star-fill"></i>
+                                            <i class="ri-star-fill"></i>
+                                        </div>
+                                        <p class="text-gray-700 text-lg italic mb-6">"FAC Modern delivered our office complex project with exceptional quality and attention to detail. Their team was professional, experienced, and completed the construction on time and within budget. The building exceeds our expectations in both design and functionality."</p>
+                                        <div>
+                                            <h4 class="text-xl font-bold text-gray-900">Michael Richardson</h4>
+                                            <p class="text-gray-600">CEO, Richardson Properties</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 2 -->
+                        <div class="min-w-full px-4">
+                            <div class="bg-white rounded-lg shadow-lg p-8 md:p-10">
+                                <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+                                    <img src="https://readdy.ai/api/search-image?query=professional%20business%20portrait%20of%20asian%20woman%20in%20business%20attire%2C%20neutral%20background%2C%20confident%20expression%2C%20corporate%20headshot%20style%2C%20professional%20lighting&width=150&height=150&seq=14&orientation=squarish" alt="Client" class="w-24 h-24 rounded-full object-cover">
+                                    <div>
+                                        <div class="flex text-yellow-400 mb-4">
+                                            <i class="ri-star-fill"></i>
+                                            <i class="ri-star-fill"></i>
+                                            <i class="ri-star-fill"></i>
+                                            <i class="ri-star-fill"></i>
+                                            <i class="ri-star-fill"></i>
+                                        </div>
+                                        <p class="text-gray-700 text-lg italic mb-6">"FAC Modern built our dream home with incredible craftsmanship and attention to detail. The team understood our vision and delivered a sustainable, energy-efficient home that perfectly fits our family's needs. Their client-centric approach made the entire process smooth and enjoyable."</p>
+                                        <div>
+                                            <h4 class="text-xl font-bold text-gray-900">Jennifer Chen</h4>
+                                            <p class="text-gray-600">Homeowner, Green Valley Estates</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 3 -->
+                        <div class="min-w-full px-4">
+                            <div class="bg-white rounded-lg shadow-lg p-8 md:p-10">
+                                <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+                                    <img src="https://readdy.ai/api/search-image?query=professional%20business%20portrait%20of%20african%20american%20man%20in%20business%20casual%20attire%2C%20neutral%20background%2C%20confident%20expression%2C%20corporate%20headshot%20style%2C%20professional%20lighting&width=150&height=150&seq=15&orientation=squarish" alt="Client" class="w-24 h-24 rounded-full object-cover">
+                                    <div>
+                                        <div class="flex text-yellow-400 mb-4">
+                                            <i class="ri-star-fill"></i>
+                                            <i class="ri-star-fill"></i>
+                                            <i class="ri-star-fill"></i>
+                                            <i class="ri-star-fill"></i>
+                                            <i class="ri-star-half-fill"></i>
+                                        </div>
+                                        <p class="text-gray-700 text-lg italic mb-6">"FAC Modern's infrastructure expertise was crucial for our city bridge project. Their team demonstrated exceptional engineering skills and maintained the highest safety standards throughout construction. The project was completed ahead of schedule with outstanding quality."</p>
+                                        <div>
+                                            <h4 class="text-xl font-bold text-gray-900">David Johnson</h4>
+                                            <p class="text-gray-600">Project Manager, City Infrastructure Dept.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial Navigation -->
+                <div class="flex justify-center mt-8">
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-white/30 mx-2 hover:bg-white/50 active" data-index="0"></button>
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-white/30 mx-2 hover:bg-white/50" data-index="1"></button>
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-white/30 mx-2 hover:bg-white/50" data-index="2"></button>
+                </div>
+                
+                <!-- Testimonial Arrows -->
+                <button class="absolute top-1/2 left-0 transform -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white" id="testimonial-prev">
+                    <i class="ri-arrow-left-s-line ri-lg"></i>
+                </button>
+                <button class="absolute top-1/2 right-0 transform -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white" id="testimonial-next">
+                    <i class="ri-arrow-right-s-line ri-lg"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="parallax py-20 relative" style="background-image: url('https://readdy.ai/api/search-image?query=modern%20office%20interior%20with%20city%20skyline%20view%2C%20professional%20business%20environment%2C%20clean%20workspace%20with%20subtle%20technology%20elements%2C%20large%20windows%20with%20urban%20landscape%2C%20professional%20atmosphere&width=1920&height=1080&seq=16&orientation=landscape');">
+        <div class="absolute inset-0 bg-white/90"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Get In Touch</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+                <p class="text-gray-700 mt-6 max-w-2xl mx-auto">Have a construction project in mind or want to learn more about our services? We'd love to discuss your vision.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-white rounded-lg shadow-lg p-8" data-aos="fade-up">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Send Us a Message</h3>
+                    <form>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 mb-2">Full Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 mb-2">Email Address</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label for="subject" class="block text-gray-700 mb-2">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="What type of construction project?">
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 mb-2">Message</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="Tell us about your construction project requirements..."></textarea>
+                        </div>
+                        <div class="mb-6 flex items-center">
+                            <input type="checkbox" id="privacy" class="custom-checkbox">
+                            <label for="privacy" class="ml-3 text-gray-700">I agree to the <a href="#" class="text-primary hover:underline">Privacy Policy</a></label>
+                        </div>
+                        <button type="submit" class="bg-primary text-white px-8 py-3 !rounded-button hover:bg-opacity-90 transition-all whitespace-nowrap w-full">Send Message</button>
+                    </form>
+                </div>
+                
+                <!-- Contact Information -->
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Contact Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-full mr-4">
+                                    <i class="ri-map-pin-line text-primary ri-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Our Location</h4>
+                                    <p class="text-gray-600">456 Construction Blvd, Building District, NY 10001, USA</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-full mr-4">
+                                    <i class="ri-phone-line text-primary ri-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Phone Number</h4>
+                                    <p class="text-gray-600">+1 (555) 987-6543</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-full mr-4">
+                                    <i class="ri-mail-line text-primary ri-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Email Address</h4>
+                                    <p class="text-gray-600">info@facmodern.org</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-full mr-4">
+                                    <i class="ri-time-line text-primary ri-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Working Hours</h4>
+                                    <p class="text-gray-600">Monday - Saturday: 7:00 AM - 6:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-semibold text-gray-900 mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 flex items-center justify-center bg-primary/10 hover:bg-primary/20 rounded-full text-primary transition-colors">
+                                    <i class="ri-facebook-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center bg-primary/10 hover:bg-primary/20 rounded-full text-primary transition-colors">
+                                    <i class="ri-twitter-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center bg-primary/10 hover:bg-primary/20 rounded-full text-primary transition-colors">
+                                    <i class="ri-linkedin-fill"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center bg-primary/10 hover:bg-primary/20 rounded-full text-primary transition-colors">
+                                    <i class="ri-instagram-fill"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Map -->
+                    <div class="bg-white rounded-lg shadow-lg p-8 h-64 relative overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://public.readdy.ai/gen_page/map_placeholder_1280x720.png');"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <a href="#" class="text-2xl font-['Pacifico'] text-white mb-6 inline-block">FAC Modern</a>
+                    <p class="text-gray-400 mb-6">We provide exceptional construction services that bring your vision to life. Our team of experts is dedicated to delivering quality, safety, and excellence in every project.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-primary rounded-full transition-colors">
+                            <i class="ri-facebook-fill"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-primary rounded-full transition-colors">
+                            <i class="ri-twitter-fill"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-primary rounded-full transition-colors">
+                            <i class="ri-linkedin-fill"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-primary rounded-full transition-colors">
+                            <i class="ri-instagram-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#portfolio" class="text-gray-400 hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-white transition-colors">Testimonials</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Our Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Commercial Construction</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Residential Construction</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Renovation & Remodeling</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Infrastructure Development</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Green Construction</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Construction Consulting</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Newsletter</h3>
+                    <p class="text-gray-400 mb-6">Subscribe to our newsletter to receive updates on our latest projects and construction insights.</p>
+                    <form class="mb-4">
+                        <div class="flex">
+                            <input type="email" placeholder="Your email address" class="w-full px-4 py-3 rounded-l border-none focus:outline-none text-gray-900">
+                            <button type="submit" class="bg-primary text-white px-4 py-3 !rounded-r-button hover:bg-opacity-90 transition-all whitespace-nowrap">Subscribe</button>
+                        </div>
+                    </form>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-gray-400">We accept:</span>
+                        <div class="flex space-x-2">
+                            <i class="ri-visa-fill text-2xl"></i>
+                            <i class="ri-mastercard-fill text-2xl"></i>
+                            <i class="ri-paypal-fill text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 mb-4 md:mb-0">© 2025 FAC Modern. All rights reserved.</p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all z-50">
+        <i class="ri-arrow-up-line ri-lg"></i>
+    </button>
+
+    <!-- AOS Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('open');
+                mobileMenu.classList.remove('open');
+            });
+        });
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Portfolio Filter
+        const filterButtons = document.querySelectorAll('.portfolio-filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filter = button.getAttribute('data-filter');
+                
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.classList.contains(filter)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Testimonial Slider
+        const testimonialSlider = document.getElementById('testimonial-slider');
+        const testimonialDots = document.querySelectorAll('.testimonial-dot');
+        const testimonialPrev = document.getElementById('testimonial-prev');
+        const testimonialNext = document.getElementById('testimonial-next');
+        let currentTestimonial = 0;
+        
+        function showTestimonial(index) {
+            testimonialSlider.style.transform = `translateX(-${index * 100}%)`;
+            
+            // Update active dot
+            testimonialDots.forEach(dot => dot.classList.remove('active', 'bg-white'));
+            testimonialDots[index].classList.add('active', 'bg-white');
+            
+            currentTestimonial = index;
+        }
+        
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showTestimonial(index);
+            });
+        });
+        
+        testimonialPrev.addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial - 1 + testimonialDots.length) % testimonialDots.length;
+            showTestimonial(currentTestimonial);
+        });
+        
+        testimonialNext.addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial + 1) % testimonialDots.length;
+            showTestimonial(currentTestimonial);
+        });
+        
+        // Auto-rotate testimonials
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonialDots.length;
+            showTestimonial(currentTestimonial);
+        }, 6000);
+        
+        // Back to Top Button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const parallaxElements = document.querySelectorAll('.parallax');
+            
+            parallaxElements.forEach(element => {
+                const scrollPosition = window.pageYOffset;
+                const elementPosition = element.offsetTop;
+                const distance = scrollPosition - elementPosition;
+                
+                if (Math.abs(distance) < window.innerHeight) {
+                    const speed = 0.3;
+                    const yPos = -(distance * speed);
+                    
+                    element.style.backgroundPosition = `center ${yPos}px`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
